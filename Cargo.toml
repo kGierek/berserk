@@ -1,0 +1,31 @@
+[package]
+name = "berserk"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+description = "GTA VI mod: every kill makes your guns fire faster"
+
+[lib]
+name = "Berserk"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# For test/run.sh only: the made-up game has no window that could be in front.
+local = []
+# cargo test --release --features long: more tests, a minute.
+long = []
+# A test build: Berserk.log has every frame in which something is fired.
+frames = []
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_System_Diagnostics_Debug",
+  "Win32_System_SystemServices", "Win32_System_SystemInformation", "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Memory", "Win32_Security", "Win32_Graphics_Gdi" ] }
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = true
+codegen-units = 1
